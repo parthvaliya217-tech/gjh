@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>3D Mast Ladki Sex Game 🔥</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: Arial, sans-serif; }
+        #ui {
+            position: absolute; top: 10px; left: 10px; color: white; z-index: 100;
+            background: rgba(0,0,0,0.6); padding: 15px; border-radius: 12px;
+        }
+        button {
+            margin: 6px; padding: 12px 18px; font-size: 18px; background: #ff1493; color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+        }
+        button:hover { background: #ff69b4; }
+        #status {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            color: #ff69b4; font-size: 22px; text-shadow: 2px 2px 4px black; font-weight: bold;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+<body>
+<div id="ui">
+    <h2>😈 3D Mast Ladki Sex Game 😈</h2>
+    <button onclick="changePose(0)">Missionary Pose</button>
+    <button onclick="changePose(1)">Doggy Pose (Mast Gand)</button>
+    <button onclick="changePose(2)">Cowgirl Pose</button>
+    <button onclick="penetrate()">Dal Do aur Maar!</button>
+    <p style="margin-top:10px;font-size:14px;">💡 Mouse drag = view ghuma<br>Click stan pe = daba<br>Click gand pe = thappad maar</p>
+</div>
+<div id="status">Ready hai bhai... Ladki taiyaar! 🔥</div>
+
+<script>
+// Scene setup
+let scene, camera, renderer, girlGroup, leftBreast, rightBreast, butt, cock;
+let isThrusting = false;
+let currentPose = 0;
+
+const poses = [
+    { rotY: 0, camX: 0, camY: 1.8, camZ: 5 },     // Missionary - front
+    { rotY: Math.PI, camX: 0, camY: 1.2, camZ: -5 }, // Doggy - gand side
+    { rotY: Math.PI/2, camX: 5, camY: 2.5, camZ: 2 } // Cowgirl - side/top
+];
+
+function init() {
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Lights for realistic look
+    const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambient);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+    dirLight.position.set(10, 15, 10);
+    scene.add(dirLight);
+
+    // Girl Group
+    girlGroup = new THREE.Group();
+    scene.add(girlGroup);
+
+    const skinMat = new THREE.MeshPhongMaterial({ color: 0xffd4b3, shininess: 8 });
+
+    // Torso
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 0.9, 2.8, 32), skinMat);
+    torso.position.y = 1.4;
+    girlGroup.add(torso);
+
+    // Mast Stan (bade boobs)
+    const breastGeo = new THREE.SphereGeometry(0.9, 32, 32);
+    leftBreast = new THREE.Mesh(breastGeo, skinMat);
+    leftBreast.position.set(-0.8, 2.3, 0.6);
+    leftBreast.scale.set(1.15, 0.85, 0.75);
+    girlGroup.add(leftBreast);
+
+    rightBreast = leftBreast.clone();
+    rightBreast.position.x = 0.8;
+    girlGroup.add(rightBreast);
+
+    // Nipples detail
+    const nippleMat = new THREE.MeshPhongMaterial({ color: 0x8b2e2e });
+    const nip = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), nippleMat);
+    nip.position.set(-0.8, 2.35, 1.25);
+    girlGroup.add(nip);
+    const nip2 = nip.clone();
+    nip2.position.x = 0.8;
+    girlGroup.add(nip2);
+
+    // Head
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.75, 32, 32), skinMat);
+    head.position.y = 3.9;
+    girlGroup.add(head);
+
+    // Mast Gand (big ass)
+    butt = new THREE.Mesh(new THREE.SphereGeometry(1.05, 32, 32), skinMat);
+    butt.position.set(0, 0.4, -1.1);
+    butt.scale.set(1.3, 0.9, 1.4);
+    girlGroup.add(butt);
+
+    // Hips & simple legs
+    const hips = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.3, 1.4, 32), skinMat);
+    hips.position.y = 0.2;
+    girlGroup.add(hips);
+
+    const legGeo = new THREE.CylinderGeometry(0.35, 0.3, 2.2, 32);
+    const lLeg = new THREE.Mesh(legGeo, skinMat);
+    lLeg.position.set(-0.55, -1.3, 0.3);
+    lLeg.rotation.x = 0.3;
+    girlGroup.add(lLeg);
+    const rLeg = lLeg.clone();
+    rLeg.position.x = 0.55;
+    girlGroup.add(rLeg);
+
+    // Penis (dalne wala)
+    cock = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 2, 32), new THREE.MeshPhongMaterial({color: 0xffaa44}));
+    cock.rotation.x = Math.PI / 2;
+    cock.visible = false;
+    scene.add(cock);
+
+    camera.position.set(0, 1.8, 5);
+    camera.lookAt(0, 1.5, 0);
+
+    // Mouse controls
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+
+    window.addEventListener('click', (e) => {
+        mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObjects([leftBreast, rightBreast, butt]);
+        if (hits.length > 0) {
+            const obj = hits[0].object;
+            if (obj === leftBreast || obj === rightBreast) {
+                squeezeBoobs();
+            } else {
+                spankGand();
+            }
+        }
+    });
+
+    // Drag to rotate view
+    let dragging = false, prevX = 0;
+    document.addEventListener('mousedown', (e) => { if (e.button === 0) dragging = true; prevX = e.clientX; });
+    document.addEventListener('mouseup', () => dragging = false);
+    document.addEventListener('mousemove', (e) => {
+        if (dragging) {
+            const delta = (e.clientX - prevX) * 0.005;
+            girlGroup.rotation.y += delta;
+            prevX = e.clientX;
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    animate();
+}
+
+function squeezeBoobs() {
+    const origL = leftBreast.scale.clone();
+    const origR = rightBreast.scale.clone();
+    leftBreast.scale.set(1.4, 0.65, 1.4);
+    rightBreast.scale.set(1.4, 0.65, 1.4);
+    setTimeout(() => {
+        leftBreast.scale.copy(origL);
+        rightBreast.scale.copy(origR);
+    }, 280);
+    document.getElementById('status').innerText = 'Stans daba diye bhai... bahut soft & mast! 💦';
+    setTimeout(() => document.getElementById('status').innerText = '', 1800);
+}
+
+function spankGand() {
+    const origZ = butt.position.z;
+    butt.position.z = -1.4;
+    let shakes = 0;
+    const intv = setInterval(() => {
+        butt.position.z = origZ + (Math.random() - 0.5) * 0.15;
+        shakes++;
+        if (shakes > 7) {
+            clearInterval(intv);
+            butt.position.z = origZ;
+        }
+    }, 45);
+    document.getElementById('status').innerText = 'GAND MAARI! DHAP DHAP 🔥';
+    setTimeout(() => document.getElementById('status').innerText = '', 1800);
+}
+
+function changePose(p) {
+    currentPose = p;
+    const pose = poses[p];
+    girlGroup.rotation.y = pose.rotY;
+    camera.position.set(pose.camX, pose.camY, pose.camZ);
+    camera.lookAt(0, 1.2, 0);
+    document.getElementById('status').innerText = 'Pose badal diya!';
+    setTimeout(() => document.getElementById('status').innerText = '', 1200);
+}
+
+function penetrate() {
+    if (isThrusting) return;
+    isThrusting = true;
+    cock.visible = true;
+    cock.position.set(0, 0.9, 2.5); // start outside
+
+    let count = 0;
+    const thrustInt = setInterval(() => {
+        cock.position.z = 0.6 + Math.sin(count * 1.2) * 0.7; // back & forth dalna
+        count++;
+        if (count > 28) {
+            clearInterval(thrustInt);
+            cock.visible = false;
+            isThrusting = false;
+            document.getElementById('status').innerText = 'Bahut zor se maara! 💦💦';
+            setTimeout(() => document.getElementById('status').innerText = '', 2000);
+        }
+    }, 65);
+}
+
+function animate() {
+    requestAnimationFrame(animate);
+    // light breast jiggle idle
+    leftBreast.position.y = 2.3 + Math.sin(Date.now() / 800) * 0.015;
+    rightBreast.position.y = 2.3 + Math.sin(Date.now() / 800) * 0.015;
+    renderer.render(scene, camera);
+}
+
+window.onload = init;
+</script>
+</body>
+</html>
